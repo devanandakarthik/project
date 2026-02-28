@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerShield</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        .screen { display: none; min-height: 100vh; flex-direction: column; }
+
+        .screen.active { display: flex; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HEADER */
+        .app-bar {
+            background: linear-gradient(90deg, #b1004c, #d6006e);
+            padding: 18px 22px; color: white;
+            font-size: 22px; font-weight: 600;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+        .app-bar.sos {
+            background: #FF1A1A;
+        }
+
+        .body {
+            flex: 1; display: flex;
+            justify-content: center; align-items: center;
+            padding: 25px; 
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 14px 26px;
+            background: linear-gradient(45deg,#b1004c,#d6006e);
+            color: white; border: none;
+            border-radius: 10px; cursor: pointer;
+            font-size: 17px; font-weight: 600;
+            box-shadow: 0 6px 20px rgba(179, 0, 82, 0.3);
+            transition: 0.25s ease;
+        }
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(179, 0, 82, 0.4);
+        }
+
+        /* INPUT FIELD */
+        .input-field {
+            width: 100%; max-width: 320px;
+            padding: 14px; margin: 12px 0;
+            border-radius: 8px;
+            border: 2px solid #d6006e33;
+            font-size: 16px;
+        }
+
+        /* SOS BUTTON */
+        .sos-btn {
+            width: 220px; height: 220px;
+            border-radius: 50%;
+            background: #FF1A1A;
+            color: white; font-size: 50px;
+            font-weight: bold; border: none;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 25px rgba(255,0,0,0.6);}
+            50% { transform: scale(1.07); box-shadow: 0 0 55px rgba(255,0,0,0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 25px rgba(255,0,0,0.6); }
+        }
+
+        /* FEATURES */
+        .grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px #00000015;
+            font-weight: 600;
+            cursor: pointer;
+            border-top: 5px solid #d6006e;
+            transition: 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px #00000030;
+        }
+
+        /* Snackbar */
+        .snackbar {
+            position: fixed;
+            bottom: 25px; left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 14px 26px;
+            border-radius: 8px;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translate(-50%,20px); }
+            to { opacity: 1; transform: translate(-50%,0); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- WELCOME -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="app-bar">HerShield</div>
+        <div class="body" style="flex-direction: column;">
+            <h1 style="font-size: 42px; color:#b1004c; margin-bottom: 40px;">Welcome to HerShield</h1>
+            <button class="btn" onclick="navigateTo('loginScreen')">Continue</button>
+        </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginScreen" class="screen">
+        <div class="app-bar">Login</div>
+        <div class="body" style="flex-direction: column;">
+            <input class="input-field" type="text" placeholder="Email / Phone Number">
+            <input class="input-field" type="password" placeholder="Password">
+
+            <button class="btn" onclick="navigateTo('dashboard')">Login</button>
+
+            <p style="margin-top: 12px; cursor:pointer; color:#b1004c;" 
+               onclick="showSnackbar('Password reset link sent')">
+               Forgot Password?
+            </p>
+
+            <p style="margin-top: 5px; cursor:pointer; color:#d6006e;" 
+               onclick="showSnackbar('Redirecting to account creation…')">
+               Create an Account
+            </p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="screen">
+        <div class="app-bar">HerShield Dashboard</div>
+        <div class="body" style="flex-direction: column;">
+
+            <button class="sos-btn" onclick="activateSOS()">SOS</button>
+
+            <div class="grid">
+
+                <div class="feature-card" onclick="feature('Safe Path')">Safe Path</div>
+                <div class="feature-card" onclick="feature('Mood Checker')">Mood Checker</div>
+                <div class="feature-card" onclick="feature('Live Tracker')">Live Tracker</div>
+                <div class="feature-card" onclick="feature('Period Tracker')">Period Tracker</div>
+                <div class="feature-card" onclick="feature('Evidence Vault')">Evidence Vault</div>
+                <div class="feature-card" onclick="feature('More Tools')">More Tools</div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        function navigateTo(screenId) {
+            document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+            document.getElementById(screenId).classList.add("active");
+        }
+
+        function activateSOS() {
+            showSnackbar("🚨 SOS ACTIVATED! Sending location… Recording audio… Alerting contacts…");
+        }
+
+        function feature(name) {
+            showSnackbar(name + " opened");
+        }
+
+        function showSnackbar(msg) {
+            const bar = document.createElement("div");
+            bar.className = "snackbar";
+            bar.textContent = msg;
+            document.body.appendChild(bar);
+            setTimeout(() => bar.remove(), 3000);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HerShield - Safe Path</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #fff5fa;
+    }
+
+    .header {
+        background: linear-gradient(90deg, #b1004c, #d6006e);
+        padding: 18px;
+        color: white;
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .section-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: 10px;
+        color: #b1004c;
+        text-align: center;
+    }
+
+    .card {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        margin: 15px 0;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    }
+
+    .place-name {
+        font-size: 18px;
+        font-weight: bold;
+        color: #d6006e;
+    }
+
+    .distance {
+        font-size: 15px;
+        color: #444;
+        margin-top: 5px;
+    }
+
+    .navigate-btn {
+        margin-top: 12px;
+        padding: 10px 18px;
+        border: none;
+        background: #d6006e;
+        color: white;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .navigate-btn:hover {
+        background: #b1004c;
+    }
+
+    .mock-map {
+        width: 100%;
+        height: 220px;
+        background: url("https://static.vecteezy.com/system/resources/previews/002/100/228/original/city-map-with-roads-and-river-vector.jpg");
+        background-size: cover;
+        background-position: center;
+        border-radius: 12px;
+        margin-top: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+    }
+
+</style>
+</head>
+<body>
+
+<div class="header">Safe Path</div>
+
+<div class="container">
+
+    <div class="mock-map"></div>
+
+    <p class="section-title">Nearby Safety Centers</p>
+
+    <div class="card">
+        <div class="place-name">🚓 City Central Police Station</div>
+        <div class="distance">1.2 km away</div>
+        <button class="navigate-btn" onclick="fakeNavigation()">Navigate</button>
+    </div>
+
+    <div class="card">
+        <div class="place-name">🚒 Fire & Rescue Department</div>
+        <div class="distance">2.4 km away</div>
+        <button class="navigate-btn" onclick="fakeNavigation()">Navigate</button>
+    </div>
+
+    <div class="card">
+        <div class="place-name">👩‍⚕️ Government Women Help Center</div>
+        <div class="distance">850 m away</div>
+        <button class="navigate-btn" onclick="fakeNavigation()">Navigate</button>
+    </div>
+
+    <div class="card">
+        <div class="place-name">🏥 District General Hospital</div>
+        <div class="distance">1.6 km away</div>
+        <button class="navigate-btn" onclick="fakeNavigation()">Navigate</button>
+    </div>
+
+</div>
+
+<script>
+function fakeNavigation() {
+    alert("📍 Navigation Started\n(This is a prototype – real GPS will be added later)");
+}
+</script>
+
+</body>
+</html>
