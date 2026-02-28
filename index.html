@@ -175,23 +175,46 @@
     </div>
 </div>
 
+
 <!-- DASHBOARD -->
 <div id="dashboard" class="screen">
     <div class="app-bar">Dashboard</div>
 
     <div class="body">
+
+        <!-- SOS Button -->
         <button class="sos-big" onclick="goToSOS()">SOS</button>
 
+        <!-- Feature Grid -->
         <div class="grid">
-            <div class="feature-card" onclick="goToSafePath()">Safe Path</div>
-            <div class="feature-card" onclick="goToSOS()">Emergency</div>
-            <div class="feature-card" onclick="openScreen('tools')">Tools</div>
-            <div class="feature-card" onclick="openScreen('login')">Logout</div>
+
+            <div class="feature-card" onclick="openScreen('safePath')">
+                Safe Path
+            </div>
+
+            <div class="feature-card" onclick="goToSOS()">
+                Emergency
+            </div>
+
+            <div class="feature-card" onclick="gotoCommunity()">
+                Community
+            </div>            
+            
+
+            <div class="feature-card" onclick="openScreen('tools')">
+                Tools
+            </div>
+
+            <div class="feature-card" onclick="openScreen('login')">
+                Logout
+            </div>
+
         </div>
     </div>
 </div>
 
 <!-- TOOLS -->
+ 
 <div id="tools" class="screen">
     <div class="app-bar">Tools</div>
 
@@ -328,6 +351,10 @@ function goToSOS() {
 /* OPEN SAFE PATH HTML */
 function goToSafePath() {
     window.location.href = "SafePath.html";
+}
+
+function goToCommunity() {
+    window.location.href = "community.html";
 }
 
 window.onload = function () {
